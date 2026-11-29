@@ -25,6 +25,7 @@ def test_text_and_inline_file():
     parts = parse({'text': u'caf\u00e9', 'file': {'filename': 'dir/a"b.txt', 'content': 'hello'}})
     parts = dict((part.get_param('name', header='content-disposition'), part) for part in parts)
     assert parts['text'].get_content_type() == 'text/plain'
+    assert parts['text'].get_payload(decode=True) == u'caf\u00e9'.encode('utf-8')
     assert parts['file'].get_filename() == 'a"b.txt'
     assert parts['file'].get_payload() == 'hello'
 
